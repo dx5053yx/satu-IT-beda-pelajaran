@@ -1,0 +1,13 @@
+digraph G {
+  graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.2]
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", color="#555555"]
+  edge [fontname="Arial", fontsize=9, color="#444444"]
+  subgraph cluster_resepsionis { label="Resepsionis"; style="rounded,dashed"; color="#999999"; r1 [label="Mulai", shape=circle, label="", width=.22, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Mulai"]; r2 [label="Pilih pasien jalur BPJS"]; r3 [label="Konfirmasi identitas & nomor peserta"]; }
+  subgraph cluster_sistem { label="SITK"; style="rounded,dashed"; color="#4A78C2"; s1 [label="Validasi kelengkapan data peserta"]; s2 [label="Kirim permintaan verifikasi"]; s3 [label="Terima hasil verifikasi"]; s4 [label="Status aktif?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s5 [label="Simpan status BPJS aktif"]; s6 [label="Tandai tidak aktif/tidak ditemukan", fillcolor="#FFECEC"]; s7 [label="Tampilkan hasil kepada resepsionis"]; end [label="", shape=doublecircle, width=.3, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Selesai"]; }
+  subgraph cluster_bpjs { label="API BPJS"; style="rounded,dashed"; color="#B57B00"; b1 [label="Terima permintaan"]; b2 [label="Kembalikan status kepesertaan"]; }
+  r1 -> r2 -> r3 -> s1 -> s2 -> b1 -> b2 -> s3 -> s4
+  s4 -> s5 [label="Ya"]
+  s4 -> s6 [label="Tidak"]
+  s5 -> s7 -> end
+  s6 -> s7
+}

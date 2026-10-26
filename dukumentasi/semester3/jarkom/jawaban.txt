@@ -1,0 +1,25 @@
+1. e. Congestion
+2. d. Trafik yang masuk mendekati batas maksimal
+3. e. 4 octet
+4. b. Dotted decimal
+5. d. Alamat IP yang tidak pernah berubah
+6. c. IP statis
+7. a. Routing
+8. a. Administrator, Router, Routing Statis
+9. c. UDP
+10. b. Segmen
+11. d. Trafik yang masuk mendekati batas maksimal
+12. b. Turun
+13. e. Congestion Control
+14. Packet loss
+15. RIP (Routing Information Protocol)
+16. Routing
+17. e. Continue Parity
+18. CRC (Cyclic Redundancy Check)
+19. a. Jumlah paritas
+20. False
+21. False
+22. 2
+23. e. Controlled Access & Random Access
+24. False
+25. False

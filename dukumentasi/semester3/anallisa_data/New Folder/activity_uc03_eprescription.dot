@@ -1,0 +1,15 @@
+
+digraph G {
+  graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.2]
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", color="#555555"]
+  edge [fontname="Arial", fontsize=9, color="#444444"]
+
+  subgraph cluster_dokter { label="Dokter"; style="rounded,dashed"; color="#999999"; d1 [label="Mulai", shape=circle, label="", width=.22, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Mulai"]; d2 [label="Lihat data vital & keluhan"]; d3 [label="Input diagnosis ICD-10"]; d4 [label="Pilih obat, dosis,\naturan pakai"]; }
+  subgraph cluster_sistem { label="SITK"; style="rounded,dashed"; color="#4A78C2"; s1 [label="Validasi diagnosis"]; s2 [label="Cek ketersediaan obat"]; s3 [label="Obat tersedia semua?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s4 [label="Tampilkan alert stok kosong", fillcolor="#FFECEC"]; s5 [label="Dokter revisi / ganti obat"]; s6 [label="Simpan e-prescription"]; s7 [label="Kirim resep ke antrean farmasi"]; end [label="Selesai", shape=doublecircle, label="", width=.3, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Selesai"]; }
+
+  d1 -> d2 -> d3 -> s1 -> d4 -> s2 -> s3
+  s3 -> s6 [label="Ya"]
+  s3 -> s4 [label="Tidak"]
+  s4 -> s5 -> d4
+  s6 -> s7 -> end
+}

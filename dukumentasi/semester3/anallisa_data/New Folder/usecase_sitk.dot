@@ -1,0 +1,45 @@
+digraph G {
+  graph [bgcolor="white", rankdir=LR, splines=polyline, nodesep=0.45, ranksep=0.65, pad=0.25]
+  node [fontname="DejaVu Sans", fontsize=10]
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"]
+
+  subgraph cluster_system {
+    label="Sistem Informasi Terpadu Klinik (SITK)"
+    fontname="DejaVu Sans Bold"; fontsize=14
+    style="rounded"; color="#555555"; penwidth=1.4
+
+    uc1 [label="UC-01\nPendaftaran Pasien", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    uc2 [label="UC-02\nVerifikasi Kepesertaan BPJS", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    uc3 [label="UC-03\nTriase & Input Tanda Vital", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    uc4 [label="UC-04\nKonsultasi & E-Prescription", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    uc5 [label="UC-05\nProses Resep &\nPemotongan Stok", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    uc6 [label="UC-06\nPembayaran & Administrasi", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    uc7 [label="UC-07\nLihat Dashboard & Laporan", shape=ellipse, style="filled", fillcolor="#EAF2FF", color="#4A78C2"]
+    cekstok [label="Cek Ketersediaan Obat", shape=ellipse, style="dashed", color="#777777"]
+    konsolidasi [label="Konsolidasi Tagihan", shape=ellipse, style="dashed", color="#777777"]
+  }
+
+  # UML-style actor symbols made from text glyphs for portability.
+  pasien [label="○\n/|\\\n/ \\\nPasien", shape=plaintext, fontsize=10]
+  resepsionis [label="○\n/|\\\n/ \\\nResepsionis", shape=plaintext, fontsize=10]
+  perawat [label="○\n/|\\\n/ \\\nPerawat", shape=plaintext, fontsize=10]
+  dokter [label="○\n/|\\\n/ \\\nDokter", shape=plaintext, fontsize=10]
+  apoteker [label="○\n/|\\\n/ \\\nApoteker", shape=plaintext, fontsize=10]
+  kasir [label="○\n/|\\\n/ \\\nKasir", shape=plaintext, fontsize=10]
+  manajemen [label="○\n/|\\\n/ \\\nPemilik / Manajemen", shape=plaintext, fontsize=10]
+  bpjs [label="API BPJS", shape=box, style="rounded,filled", fillcolor="#FFF7E6", color="#B57B00"]
+
+  pasien -> uc1
+  resepsionis -> uc1
+  resepsionis -> uc2
+  perawat -> uc3
+  dokter -> uc4
+  apoteker -> uc5
+  kasir -> uc6
+  manajemen -> uc7
+  bpjs -> uc2
+
+  uc1 -> uc2 [label="<<extend>>\n[jenis pembiayaan = BPJS]", style=dashed]
+  uc4 -> cekstok [label="<<include>>", style=dashed]
+  uc6 -> konsolidasi [label="<<include>>", style=dashed]
+}

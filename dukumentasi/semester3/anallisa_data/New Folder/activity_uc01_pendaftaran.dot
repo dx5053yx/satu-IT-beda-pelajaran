@@ -1,0 +1,22 @@
+
+digraph G {
+  graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.2]
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", color="#555555"]
+  edge [fontname="Arial", fontsize=9, color="#444444"]
+
+  subgraph cluster_pasien { label="Pasien"; style="rounded,dashed"; color="#999999"; p1 [label="Mulai", shape=circle, label="", width=.22, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Mulai"]; p2 [label="Isi data pendaftaran\n& pilih Umum/BPJS"]; p3 [label="Terima nomor antrean"]; }
+  subgraph cluster_resepsionis { label="Resepsionis"; style="rounded,dashed"; color="#999999"; r1 [label="Konfirmasi data pasien"]; r2 [label="Lanjutkan proses pasien"]; }
+  subgraph cluster_sistem { label="SITK"; style="rounded,dashed"; color="#4A78C2"; s1 [label="Validasi kelengkapan data"]; s2 [label="Apakah BPJS?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s3 [label="Kirim permintaan\nverifikasi ke API BPJS"]; s4 [label="Status kepesertaan aktif?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s5 [label="Simpan pendaftaran\n& buat antrean"]; s6 [label="Tampilkan antrean"]; x1 [label="Tampilkan pesan gagal\n& minta perbaikan data", fillcolor="#FFECEC"]; x2 [label="Tandai status BPJS tidak aktif\n→ tawarkan jalur Umum", fillcolor="#FFF0E0"]; end [label="Selesai", shape=doublecircle, label="", width=.3, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Selesai"]; }
+
+  p1 -> p2 -> s1 -> s2
+  s2 -> r1 [label="Tidak"]
+  r1 -> r2 -> s5
+  s2 -> s3 [label="Ya"]
+  s3 -> s4
+  s4 -> s5 [label="Ya"]
+  s4 -> x2 [label="Tidak"]
+  x2 -> r1
+  s1 -> x1 [label="Data tidak lengkap"]
+  x1 -> p2
+  s5 -> s6 -> p3 -> end
+}

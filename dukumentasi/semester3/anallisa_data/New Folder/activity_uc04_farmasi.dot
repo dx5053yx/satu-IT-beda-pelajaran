@@ -1,0 +1,15 @@
+
+digraph G {
+  graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.2]
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", color="#555555"]
+  edge [fontname="Arial", fontsize=9, color="#444444"]
+
+  subgraph cluster_apoteker { label="Apoteker"; style="rounded,dashed"; color="#999999"; a1 [label="Mulai", shape=circle, label="", width=.22, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Mulai"]; a2 [label="Buka antrean resep"]; a3 [label="Periksa detail resep"]; a4 [label="Siapkan / racik obat"]; a5 [label="Konfirmasi obat siap"]; }
+  subgraph cluster_sistem { label="SITK"; style="rounded,dashed"; color="#4A78C2"; s1 [label="Validasi resep & pasien"]; s2 [label="Cek stok setiap obat"]; s3 [label="Semua obat tersedia?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s4 [label="Tandai item kosong\n& kirim notifikasi"]; s5 [label="Setujui pengurangan stok"]; s6 [label="Kurangi stok inventaris"]; s7 [label="Konsolidasikan tagihan"]; s8 [label="Kirim status siap ke kasir/pasien"]; end [label="Selesai", shape=doublecircle, label="", width=.3, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Selesai"]; }
+
+  a1 -> a2 -> s1 -> a3 -> s2 -> s3
+  s3 -> s4 [label="Tidak"]
+  s4 -> a3 [label="Tinjau / minta resep pengganti"]
+  s3 -> s5 [label="Ya"]
+  s5 -> s6 -> a4 -> s7 -> a5 -> s8 -> end
+}

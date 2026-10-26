@@ -1,0 +1,15 @@
+
+digraph G {
+  graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.2]
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", color="#555555"]
+  edge [fontname="Arial", fontsize=9, color="#444444"]
+
+  subgraph cluster_perawat { label="Perawat"; style="rounded,dashed"; color="#999999"; p1 [label="Mulai", shape=circle, label="", width=.22, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Mulai"]; p2 [label="Panggil pasien sesuai antrean"]; p3 [label="Ukur tekanan darah,\nsuhu, berat badan"]; p4 [label="Input hasil pengukuran"]; }
+  subgraph cluster_sistem { label="SITK"; style="rounded,dashed"; color="#4A78C2"; s1 [label="Ambil data pasien"]; s2 [label="Validasi rentang & kelengkapan"]; s3 [label="Apakah data valid?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s4 [label="Simpan tanda vital"]; s5 [label="Kirim data ke antarmuka dokter\nsecara real-time"]; s6 [label="Tampilkan pesan validasi", fillcolor="#FFECEC"]; end [label="Selesai", shape=doublecircle, label="", width=.3, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Selesai"]; }
+
+  p1 -> p2 -> s1 -> p3 -> p4 -> s2 -> s3
+  s3 -> s4 [label="Ya"]
+  s3 -> s6 [label="Tidak"]
+  s6 -> p4
+  s4 -> s5 -> end
+}

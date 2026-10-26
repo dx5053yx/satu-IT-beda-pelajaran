@@ -1,0 +1,21 @@
+
+digraph G {
+  graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, pad=0.2]
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="white", color="#555555"]
+  edge [fontname="Arial", fontsize=9, color="#444444"]
+
+  subgraph cluster_kasir { label="Kasir"; style="rounded,dashed"; color="#999999"; k1 [label="Mulai", shape=circle, label="", width=.22, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Mulai"]; k2 [label="Buka tagihan pasien"]; k3 [label="Minta pembayaran excess /\nbiaya non-cover"]; k4 [label="Terima pembayaran"]; k5 [label="Cetak / kirim bukti pembayaran"]; }
+  subgraph cluster_sistem { label="SITK"; style="rounded,dashed"; color="#4A78C2"; s1 [label="Ambil konsolidasi biaya"]; s2 [label="Pasien BPJS?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s3 [label="Pisahkan biaya cover\n& biaya mandiri"]; s4 [label="Hitung total umum"]; s5 [label="Pembayaran lunas?", shape=diamond, style="filled", fillcolor="#FFF4CC"]; s6 [label="Catat transaksi & status selesai"]; s7 [label="Tampilkan kekurangan pembayaran", fillcolor="#FFECEC"]; end [label="Selesai", shape=doublecircle, label="", width=.3, fixedsize=true, fillcolor="#333333", color="#333333", xlabel="Selesai"]; }
+  subgraph cluster_pasien { label="Pasien"; style="rounded,dashed"; color="#999999"; p1 [label="Terima bukti & obat"]; }
+
+  k1 -> k2 -> s1 -> s2
+  s2 -> s3 [label="Ya"]
+  s2 -> s4 [label="Tidak"]
+  s3 -> k3
+  s4 -> k3
+  k3 -> k4 -> s5
+  s5 -> s6 [label="Ya"]
+  s5 -> s7 [label="Tidak"]
+  s7 -> k3
+  s6 -> k5 -> p1 -> end
+}

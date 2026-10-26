@@ -7,6 +7,7 @@ struct node {
     int data;
     addres next;
 };
+
 addres ambil(){
     addres tmp = first;
     addres pindah;

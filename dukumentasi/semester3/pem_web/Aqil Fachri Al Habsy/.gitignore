@@ -1,0 +1,23 @@
+# Konfigurasi lokal (berisi kredensial database)
+config/database.php
+config/demo-accounts.php
+
+# Log dan file sementara
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Cache PHP
+*.cache

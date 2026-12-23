@@ -1,0 +1,2 @@
+# Tolak semua akses langsung ke folder database (Apache 2.4)
+Require all denied
